@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JK Firmware Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:white;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:24px;
+    padding:35px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:20px;
+    background:linear-gradient(135deg,#f97316,#ea580c);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+h1{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:500;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    color:white;
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+input:focus{
+    border-color:#f97316;
+    box-shadow:0 0 0 4px rgba(249,115,22,0.2);
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#f97316,#ea580c);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.05);
+    text-align:center;
+    display:none;
+}
+
+.code{
+    font-size:34px;
+    color:#22c55e;
+    font-weight:700;
+    margin-top:10px;
+    letter-spacing:3px;
+}
+
+.copy-btn{
+    margin-top:15px;
+    background:#22c55e;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+
+    .container{
+        padding:25px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    .code{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">JK</div>
+
+<h1>Firmware Code Generator</h1>
+
+<p class="subtitle">
+Professional JK BMS Firmware Unlock Tool
+</p>
+
+<label>Serial Number</label>
+
+<input type="text" id="serial" placeholder="Enter Serial Number">
+
+<button onclick="generateCode()">
+Generate Code
+</button>
+
+<div class="result" id="resultBox">
+
+<h3>Generated Code</h3>
+
+<div class="code" id="code">
+000000
+</div>
+
+<button class="copy-btn" onclick="copyCode()">
+Copy Code
+</button>
+
+</div>
+
+<div class="footer">
+Developed by Developer Tanmay 
+</div>
+
+</div>
+
+<script>
+
+function generateCode(){
+
+    let serial=document.getElementById('serial').value;
+
+    if(serial==""){
+        alert("Please Enter Serial Number");
+        return;
+    }
+
+    let now=new Date();
+
+    let raw=serial+now.getHours()+now.getDate();
+
+    let hash=0;
+
+    for(let i=0;i<raw.length;i++){
+        hash=((hash<<5)-hash)+raw.charCodeAt(i);
+        hash=hash & hash;
+    }
+
+    let code=Math.abs(hash).toString().substring(0,8);
+
+    document.getElementById('code').innerHTML=code;
+
+    document.getElementById('resultBox').style.display='block';
+}
+
+function copyCode(){
+
+    let text=document.getElementById('code').innerText;
+
+    navigator.clipboard.writeText(text);
+
+    alert("Code Copied");
+
+}
+
+</script>
+
+</body>
+</html>
